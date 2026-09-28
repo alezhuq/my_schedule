@@ -25,6 +25,7 @@ export function CustomScheduleDialog({ open, onOpenChange, userId, onCreate }: C
   const [color, setColor] = useState("#3b82f6")
   const [room, setRoom] = useState("")
   const [isSaving, setIsSaving] = useState(false)
+  const [year, setYear] = useState(new Date().getFullYear().toString())
 
   useEffect(() => {
     if (!open) {
@@ -68,7 +69,7 @@ export function CustomScheduleDialog({ open, onOpenChange, userId, onCreate }: C
             start_time: startTime,
             end_time: endTime,
             term: "custom",
-            year: "0",
+            year: year,
             color,
           },
         ])
@@ -116,14 +117,15 @@ export function CustomScheduleDialog({ open, onOpenChange, userId, onCreate }: C
             </div>
           </div>
 
+            
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <Label htmlFor="start-time">Start</Label>
-              <Input id="start-time" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+              <Label>Start</Label>
+              <Input id="time-picker" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
             </div>
             <div>
-              <Label htmlFor="end-time">End</Label>
-              <Input id="end-time" type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+              <Label>End</Label>
+              <Input id="time-picker" type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
             </div>
           </div>
 

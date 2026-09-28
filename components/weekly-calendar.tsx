@@ -59,7 +59,7 @@ export function WeeklyCalendar({ schedules, onRemoveCourse, onUpdateRoom }: Week
           {/* Time Labels */}
           <div className="relative">
             {HOURS.map((hour) => (
-              <div key={hour} className="h-[60px] border-b text-xs text-muted-foreground pr-2 text-right -mt-2">
+              <div key={hour} className="h-[68px] border-b text-xs text-muted-foreground pr-2 text-right -mt-2">
                 {hour > 12 ? `${hour - 12} PM` : hour === 12 ? "12 PM" : `${hour} AM`}
               </div>
             ))}

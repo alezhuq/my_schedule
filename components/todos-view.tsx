@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Calendar, Plus, Trash2, LogOut, ArrowLeft, BookOpen } from "lucide-react"
 import Link from "next/link"
 import type { ScheduleItem } from "@/components/schedule-view"
+import {  DatePicker } from "./ui/date-picker" 
 
 export interface TodoItem {
   id: string
@@ -234,13 +235,19 @@ export function TodosView({ initialTodos, initialSchedules, userId }: TodosViewP
                   placeholder="Add a new todo item..."
                 />
                 <div className="flex items-center gap-2">
-                  <Input
+                  <DatePicker
+                    value={newTodoDeadline ? new Date(newTodoDeadline) : undefined}
+                    onChange={(date) => setNewTodoDeadline(date ? date.toISOString() : null)}
+                    isTimeAdded={true}
+                    label="Deadline (optional)"
+                  />
+                  {/* <Input
                     type="datetime-local"
                     value={newTodoDeadline ?? ""}
                     onChange={(e) => setNewTodoDeadline(e.target.value || null)}
                     className="w-[220px]"
                     placeholder="Deadline (optional)"
-                  />
+                  /> */}
                   {newTodoDeadline && (
                     <Button
                       variant="ghost"

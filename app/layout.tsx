@@ -10,7 +10,6 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "SFU Scheduler",
   description: "Build your perfect SFU class schedule with real-time course data and room finder integration",
-  generator: "v0.app",
   icons: {
     icon: [
       {
